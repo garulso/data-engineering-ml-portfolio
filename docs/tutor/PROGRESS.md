@@ -1,46 +1,44 @@
 # PROGRESS
 
-## Última sesión (26-nov-2026, M0.1, Fase C, Sprint 1.1, Cierre)
+## Última sesión (30-nov-2026, M0.1, Fase C, Sprint 1.2, Cierre administrativo)
 
 ## Estado
-- Puerta actual: M0.1 (pendiente de S1.2, S1.3, S1.4)
-- Última superada: S1.1 completado
+- Puerta actual: M0.1 (pendiente de S1.3, S1.4)
+- Última superada: S1.2 completado (sin ejercicio de conflicto; cerrado por limpieza)
 - CI: N/A (aún no aplica)
 - Tests: N/A (aún no aplica)
-- KB pendiente: 0 (entradas 00 y 01 aprobadas por rúbrica)
+- KB pendiente: 1 (02-git-basico.md en placeholder, pendiente de contenido final)
 - Defensa: N/A (M0.1 no tiene defensa; solo puerta específica)
 
 ## Horas
-- Práctica: 1h estimada en S1.1
-- Puerta: 0h (M0.1 no incluye prueba de hoja en blanco)
-- Sprint: 1h
-- Módulo: 1h
-- Acumuladas: 1h vs 2h planificadas (desviación -1h)
+- Práctica: 2h estimadas en S1.2 (ejercicios fallidos incluidos)
+- Puerta: 0h
+- Sprint: 2h
+- Módulo: 3h acumuladas
+- Acumuladas: 3h vs 4h planificadas (desviación -1h)
 
 ## Archivos de configuración copiados
-- `.gitignore`: autorado en sesión, auditado y congelado. No copiado de fuente externa.
-- `docs/kb/00-wsl2-ubuntu-data-science.md`: autorado en sesión. Fuentes verificadas citadas en sección Temas [PROFUNDIZAR].
-- `docs/kb/01-sistema-archivos-linux.md`: autorado en sesión. Fuentes verificadas citadas en sección Temas [PROFUNDIZAR].
-- `docs/tutor/PROGRESS.md`: autorado en sesión.
-- `setup_ssh.sh`: autorado por el estudiante (fuera del plan).
+- Ninguno copiado de fuente externa.
+- `docs/kb/02-git-basico.md`: placeholder, pendiente de contenido final por el tutor.
 
 ## Errores recurrentes
 - Ninguno por ahora.
 
 ## Errores del tutor reconocidos y corregidos
-- [IMPORTANTE] 24-nov-2026: indiqué `ls -R` para verificar archivos `.gitkeep`. Error: `ls -R` no muestra dotfiles. Lo correcto es `ls -aR`.
-- [MENOR] 24-nov-2026: incluí `mkdir -p` redundante en bloque de corrección cuando las carpetas ya existían.
-- [CRÍTICO] 26-nov-2026: entregué la entrada KB dentro de un fence externo de 3 backticks con un fence bash interno de 3 backticks; CommonMark cierra el bloque externo en el primer cierre interno y las secciones 4-7 se renderizaron fuera. Causa: no apliqué la regla de anidación de fences (spec CommonMark 0.31.2, §4.5, ej. 24). Corrección: fence externo de 4 backticks + verificación con grep antes de dar por buena cualquier entrada KB. Impacto descartado el 26-nov-2026 por verificación 7/2.
-- [CRÍTICO] 30-nov-2026: entregué la entrada KB 01 sin URLs verificables en la sección Temas [PROFUNDIZAR], violando la regla del prompt maestro ("Fuentes recomendadas: al menos una verificada (libro con ISBN o URL oficial)"). El estudiante lo detectó primero. Corregido con URLs oficiales y fecha de consulta.
-- [CRÍTICO] 30-nov-2026: entregué un `.gitignore` calificándolo de "bien estructurado" y en el mismo mensaje le puse un "pero" que implicaba que faltaban reglas. Es una contradicción interna y una falta de rigor. Causa: no hice auditoría previa completa antes de entregar. Corrección permanente: toda entrega de archivo pasa por lista de verificación (¿cubre lo esencial?, ¿es consistente?, ¿lo he probado mentalmente?) antes de salir. Impacto: corregido con `.gitignore` final congelado que incluye excepciones para metadatos en `data/raw/`.
-- Regla permanente de formato: toda entrada KB o bloque que contenga código interno se entrega con fence externo de 4 backticks.
-- [MENOR] 26-nov-2026: indiqué `lsb_release -a` asumiendo que funcionaría limpio. Arrojó "No LSB modules are available". No es un fallo del plan, es un aviso cosmético.
+- [IMPORTANTE] 24-nov-2026: `ls -R` no muestra dotfiles. Corrección: `ls -aR`.
+- [MENOR] 24-nov-2026: `mkdir -p` redundante.
+- [CRÍTICO] 26-nov-2026: entrega de KB con fences anidados de 3 backticks. Corrección: fence externo de 4 backticks. Regla permanente.
+- [CRÍTICO] 30-nov-2026: entrega de KB 01 sin URLs verificables en [PROFUNDIZAR]. Corrección con URLs oficiales y fecha.
+- [CRÍTICO] 30-nov-2026: `.gitignore` entregado como "bien estructurado" con un "pero" contradictorio en el mismo mensaje. Corrección: `.gitignore` final congelado con excepciones explícitas.
+- [CRÍTICO] 30-nov-2026: interpretación errónea de la salida de `git log` tras el conflicto. Afirmé que no había conflicto cuando la evidencia decía lo contrario.
+- [CRÍTICO] 30-nov-2026: secuencia de comandos incoherente (reset --hard seguido de ejercicio de conflicto que dependía del estado reseteado). Causa: mezcla de diagnóstico y acción en el mismo flujo sin verificación intermedia. Corrección: limpieza administrativa sin ejercicios, cierre de S1.2 sin conflicto.
+- Regla permanente: cuando el estudiante exprese frustración por errores del tutor, se detiene el avance y se prioriza limpieza y estabilidad del repo sobre cualquier ejercicio teórico.
 
 ## Repaso pendiente
 - Ninguno.
 
 ## Temas [PROFUNDIZAR] añadidos a la KB
-- Rendimiento I/O WSL2 (implícito en entradas 00 y 01; pendiente de decidir si merece entrada propia al cerrar M0.1).
+- Ninguno nuevo en S1.2.
 
 ## Próxima sesión
-- S1.2: Git local. `init`, `status`, `add`, `commit`, `.gitignore` (ya cubierto), log. Conventional Commits. Repo local con 3 commits limpios.
+- S1.3: GitHub remoto. `git push`, `git pull`, `git remote -v`. Verificación de SSH contra GitHub. Sin ejercicios de conflicto.
