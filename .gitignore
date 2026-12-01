@@ -1,16 +1,30 @@
 # Entornos y gestores
 .venv/
-.python-version
-
-# Datos (ignoramos TODO el contenido de data/ EXCEPTO el ancla)
-data/*
-!data/.gitkeep
-
-# Secretos
+venv/
 .env
-.env.local
+.env.*
+!.env.example
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+dist/
+build/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.ipynb_checkpoints/
+
+# Datos (ignoramos TODO el contenido de data/ EXCEPTO el ancla y la metadata)
+data/raw/*
+!data/.gitkeep
+!data/raw/.gitkeep
+data/iprocessed/
+data/interim/
 
 # OS y editores
 .DS_Store
 .vscode/
+.idea/
 *.swp
