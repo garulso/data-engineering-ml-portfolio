@@ -1,0 +1,1 @@
+# Git básico (versión main)
