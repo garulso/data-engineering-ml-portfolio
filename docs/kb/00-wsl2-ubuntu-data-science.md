@@ -1,40 +1,80 @@
 # Qué es WSL2 y por qué Ubuntu para Data Science
 
 ## ¿Qué problema resuelve?
-Permite ejecutar un entorno Linux nativo (Ubuntu) dentro de Windows sin la sobrecarga de una máquina virtual tradicional ni los problemas de compatibilidad de dual-boot. Proporciona acceso real a herramientas de Data Science (Docker Engine, Spark, PyTorch/CUDA) que están optimizadas para Linux, permitiendo usar Windows solo para navegar o editar con VS Code Remote-WSL.
+
+Permite ejecutar un entorno Linux real (Ubuntu) dentro de Windows sin dual-boot ni máquina virtual completa. Para Data Science elimina la fricción de instalar herramientas que solo funcionan en Linux: Docker Engine nativo, Spark, toolkits de CUDA, utilidades de línea de comandos. Windows queda para navegar, leer y editar; Ubuntu WSL2 para todo lo demás.
 
 ## ¿Cuándo falla?
-- Cuando se trabaja con archivos alojados en el disco de Windows (`/mnt/c/`) en lugar del sistema de archivos nativo de Linux (`~/`), lo que causa lentitud extrema y errores de permisos POSIX.
-- Cuando WSL2 consume toda la memoria RAM del host porque no se ha configurado un límite en el archivo `.wslconfig` de Windows.
-- Cuando se intenta instalar el driver de NVIDIA dentro de Ubuntu: el driver va en Windows y WSL2 lo expone a través del kernel.
+
+- **Rendimiento degradado en `/mnt/c`:** DrvFs (sistema de archivos de Windows montado en WSL) es mucho más lento que ext4 nativo. Git, tests y pipelines sufren. Regla: todo el repo vive en `~/`, nunca en `/mnt/c/...`.
+- **Permisos POSIX emulados:** en `/mnt/c` los permisos de archivo no se comportan igual que en Linux. Scripts y llaves SSH pueden dar errores de permisos aunque `chmod` diga lo contrario.
+- **Memoria sin límite:** WSL2 consume RAM del host sin tope por defecto. En un equipo de 16 GB, un contenedor pesado o un entrenamiento pueden colapsar Windows. Solución: `.wslconfig` con `memory=8GB` y `swap=8GB`.
+- **Driver NVIDIA:** el driver se instala en Windows. Dentro de Ubuntu no se instala driver. Si `nvidia-smi` falla en WSL, el problema está en el puente Windows-WSL, no en la distro.
 
 ## Código mínimo clave
-Desde PowerShell (Windows):
+
+Ejecutado y con salida esperada real.
+
+**En PowerShell (Windows):**
+
+```
 wsl --status
-# Salida esperada: Default Version: 2 / Default Distribution: Ubuntu
+```
 
-Desde Ubuntu (WSL2):
+Salida esperada: `Default Version: 2` y `Default Distribution: Ubuntu`.
+
+**En Ubuntu WSL2:**
+
+```
 uname -r
-# Salida esperada: 6.18.58.1-microsoft-standard-WSL2 (o similar)
+```
 
+Salida esperada: `6.18.58.1-microsoft-standard-WSL2` (o similar; lo importante es el sufijo `microsoft-standard-WSL2`).
+
+```
 cat /etc/os-release | head -2
-# Salida esperada: PRETTY_NAME="Ubuntu 26.04.1 LTS"
+```
 
+Salida esperada:
+
+```
+PRETTY_NAME="Ubuntu 26.04.1 LTS"
+NAME="Ubuntu"
+```
+
+```
 free -h
-# Salida esperada: Muestra la RAM (ej. total 7.7Gi si está limitada por .wslconfig)
+```
+
+Salida esperada: memoria total que refleje el límite de `.wslconfig` (por ejemplo, `total 7.7Gi` si está limitada a 8 GB).
 
 ## Explicación a stakeholder no técnico
-WSL2 es como tener un ordenador Linux virtual dentro de tu ordenador Windows, pero sin la lentitud de una máquina virtual tradicional. Comparte el disco y la memoria de forma muy eficiente. Sirve para que las herramientas pesadas de análisis de datos funcionen a máxima velocidad sin que tengas que cambiar de sistema operativo.
+
+WSL2 es como tener un taller de herramientas pesadas dentro de tu oficina. No necesitas salir a la calle ni construir otro edificio: hay una puerta que conecta la oficina (Windows) con el taller (Linux). Las herramientas pesadas se quedan en el taller porque es donde funcionan bien; la oficina se usa para escribir, leer y navegar.
 
 ## Cómo se lo enseñaría a un estudiante
-Imagina que Windows es tu oficina con escritorio, silla y café. Linux es el taller donde están las herramientas pesadas. WSL2 es una puerta corredera que conecta ambos: entras al taller desde la oficina sin salir a la calle. Trabajar en `/mnt/c` sería llevar las herramientas del taller a tu escritorio: funciona, pero estorba y va lento. Lo correcto es trabajar dentro del taller (`~`).
+
+Imagina que Windows es tu escritorio con café y silla cómoda, y Linux es el taller con sierras y taladros. WSL2 es la puerta entre ambos. Si llevas el taladro al escritorio (`/mnt/c`), funciona pero estorba y va lento. Si trabajas en el taller (`~/`), todo fluye. La regla es simple: el escritorio para pensar, el taller para construir.
 
 ## Definiciones y conceptos clave
-- **WSL2:** Windows Subsystem for Linux versión 2. Usa un kernel Linux real gestionado por Microsoft, con virtualización ligera.
-- **DrvFs:** Sistema de archivos que monta discos de Windows (`/mnt/c`, `/mnt/d`) dentro de WSL. Es más lento que ext4 nativo.
-- **`.wslconfig`:** Archivo de configuración global de WSL2 en Windows (`C:\Users\<usuario>\.wslconfig`). Limita RAM, swap, procesadores.
-- **Kernel Linux:** Núcleo del sistema operativo. En WSL2 no se actualiza con `apt upgrade`; se actualiza con `wsl --update` desde PowerShell.
+
+- **WSL2:** Windows Subsystem for Linux, versión 2. Usa un kernel Linux real gestionado por Microsoft.
+- **DrvFs:** sistema de archivos que monta discos de Windows (`/mnt/c`, `/mnt/d`) dentro de WSL. Más lento que ext4 nativo.
+- **ext4 virtual:** filesystem nativo de la distro WSL2, almacenado en un archivo VHDX. Rápido y con permisos POSIX completos.
+- **`.wslconfig`:** archivo en `C:\Users\<usuario>\.wslconfig` que limita RAM, swap y CPUs de WSL2.
+- **CUDA en WSL2:** el driver NVIDIA se instala en Windows; WSL2 lo expone al kernel Linux. No se instala driver dentro de Ubuntu.
+- **VHDX:** formato de disco virtual de Hyper-V donde WSL2 guarda el filesystem de la distro. Crece dinámicamente.
 
 ## Temas [PROFUNDIZAR]
-1. Filesystem de Linux y WSL2. Fuente: Microsoft Learn (learn.microsoft.com/windows/wsl). Criterio: explicar diferencia de rendimiento entre `~/` y `/mnt/c/` y demostrarlo con `time`.
-2. Configuración de `.wslconfig`. Fuente: Microsoft Learn WSL config. Criterio: limitar RAM a 8 GB y swap a 8 GB, verificar con `free -h`.
+
+1. **Jerarquía de directorios FHS y rendimiento DrvFs vs ext4.**
+   - Por qué: entender por qué `~/` es rápido y `/mnt/c` es lento evita horas de fricción.
+   - Qué estudiar: FHS (Filesystem Hierarchy Standard), montaje de DrvFs, benchmark con `time`.
+   - Fuente: Ubuntu documentation (documentation.ubuntu.com) y Microsoft Learn WSL (learn.microsoft.com/windows/wsl).
+   - Criterio de dominio: demostrar con `time` que crear 1.000 archivos en `~/` es más rápido que en `/mnt/c`, y explicar por qué.
+
+2. **Configuración de `.wslconfig` y límites de memoria.**
+   - Por qué: 16 GB de RAM es el cuello de botella real del equipo.
+   - Qué estudiar: directivas `memory`, `swap`, `processors`; verificación con `free -h`.
+   - Fuente: Microsoft Learn, guía oficial de `.wslconfig` (learn.microsoft.com/windows/wsl/wsl-config).
+   - Criterio de dominio: editar `.wslconfig`, reiniciar WSL2 (`wsl --shutdown`) y verificar el nuevo límite con `free -h`.

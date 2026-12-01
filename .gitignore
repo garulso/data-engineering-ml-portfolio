@@ -16,15 +16,34 @@ build/
 .mypy_cache/
 .ipynb_checkpoints/
 
-# Datos (ignoramos TODO el contenido de data/ EXCEPTO el ancla y la metadata)
+# Datos: todo ignorado EXCEPTO .gitkeep y metadatos versionables
 data/raw/*
 !data/.gitkeep
 !data/raw/.gitkeep
-data/iprocessed/
+!data/raw/*.json
+!data/raw/*.yaml
+!data/raw/*.yml
+!data/raw/*.md
+data/processed/
 data/interim/
+
+# Formatos de datos (nunca versionar por accidente)
+*.csv
+*.parquet
+*.feather
+*.sqlite
+*.db
+*.duckdb
+
+# Notebooks (jupytext genera .py; los .ipynb no se versionan)
+*.ipynb
 
 # OS y editores
 .DS_Store
 .vscode/
 .idea/
 *.swp
+
+# Logs y temporales
+*.log
+tmp/
