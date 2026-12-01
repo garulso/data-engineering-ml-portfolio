@@ -1,3 +1,3 @@
 # Prueba de conflicto
 
-Línea A
+Línea A (modificada en main)
