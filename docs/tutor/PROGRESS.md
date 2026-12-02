@@ -1,42 +1,75 @@
-# PROGRESS.md (v1.2, 2026-12-01)
+# PROGRESS.md (v1.3, 2026-12-01)
 
 ## Última sesión
-- Fecha: 2026-12-01 · Módulo: M00 · Fase: B (completada) · Sprint: ninguno
-- Objetivo: diagnóstico de calibración, malla provisional, syllabus de M00 y prompt final.
-- Estado final: diagnóstico 1/7; malla aceptada (990 h); opción (a) de hito aceptada; rampa +40 h aceptada; Fase B de M00 entregada; prompt v2.3 emitido.
+- Fecha: 2026-12-01 · Módulo: M00 · Fase: C (iniciada) · Sprint: M00.1
+- Objetivo: cerrar M00.1 con entorno verificado, repo congelado y primer
+  push.
+- Estado final: M00.1 cerrada con evidencia. Ubuntu 26.04.1 verificado,
+  uv 0.13.12, Git 2.53.0, Python 3.13.18 vía uv, .venv creado, uv.lock
+  generado, repo sincronizado con origin/main (commit e568ad0).
 
 ## Estado
-- Puerta actual: M00.1 (no iniciada) · Última superada: ninguna · CI: no existe · Tests: no existen · KB pendiente: todo M00 · Defensa: n/a
+- Puerta actual: M00.2 (no iniciada) · Última superada: M00.1
+  (2026-12-01) · CI: no existe · Tests: no existen
+- KB pendiente: entradas de M00 sin aprobar
+- Defensa: n/a
 
 ## Horas
-- Práctica: 0 · Puerta: 0 · Acumuladas vs planificadas: 0/990 · Desviación: 0%
-- (La sesión 1 fue de diagnóstico y planificación; no se contabiliza en el módulo.)
+- Práctica: 0 · Puerta: 0 (la sesión no se contabiliza hasta reporte
+  del estudiante)
+- Acumuladas vs planificadas: 0/60 (M00) · Desviación: 0%
 
 ## Archivos de configuración copiados
-Ninguno.
+- PROMPT_MAESTRO_v2.3.md (pegado por el estudiante, 2026-12-01)
+- pyproject.toml (redactado por el tutor; configuración declarativa,
+  no lógica; registrado por R3)
+- Makefile (redactado por el tutor; configuración declarativa;
+  registrado por R3)
+- LICENSE MIT (redactado por el tutor; plantilla estándar)
 
 ## Errores recurrentes
-- Posible división por 2 en lugar de por n (media y SQL). Por verificar.
+- Posible división por 2 en lugar de por n (media y SQL). Por verificar
+  en M02/M01.
 
 ## Errores del tutor reconocidos y corregidos
-- Se afirmó que el hito de dic-2027 se validaba "al cerrar M2"; era insuficiente. Corregido: hito movido a junio de 2028 y recalculado con las horas reales.
-- El prompt v2.1 no exigía explicar qué hace cada comando; se declaró resuelto sin auditar. Corregido en v2.2 con la ficha de comando y R18.
-- El prompt v2.2 se emitió como "final" sin auditar dos exigencias del estudiante: comandos sin $ y KB generada por el tutor al cierre de cada tema. Corregido en v2.3 (R18, R19, secciones 9 y 11). Regla nueva (sección 10): antes de declarar "final" un prompt, auditar que cada exigencia del estudiante tenga una regla operativa con formato definido.
+- Se afirmó que el hito de dic-2027 se validaba al cerrar M2; corregido
+  a junio de 2028.
+- El prompt v2.1 no exigía explicar qué hace cada comando; corregido en
+  v2.2 con ficha de comando y R18.
+- El prompt v2.2 se emitió como "final" sin auditar dos exigencias del
+  estudiante; corregido en v2.3 (R18, R19, secciones 9 y 11). Regla
+  nueva: auditar cada exigencia con regla operativa antes de declarar
+  "final" un prompt.
+- M00.1: el tutor asumió que el repo no existía y propuso crearlo desde
+  cero. El estudiante corrigió: el repo ya existía y estaba conectado a
+  GitHub. Corregido: se auditó el estado real antes de tocar nada.
+  Regla nueva: al inicio de un módulo, auditar el estado del repo con
+  `git status`, `git log --oneline -5`, `git remote -v` y `find` antes
+  de proponer creación de estructura.
 
 ## Repaso pendiente
 Ninguno (sin soluciones de nivel 4).
 
 ## Entradas KB pendientes de aprobación
-Ninguna (aún no se han generado entradas).
+- docs/kb/00-wsl2-ubuntu-data-science.md (existente, sin auditar contra
+  la plantilla de 8 secciones)
+- docs/kb/01-sistema-archivos-linux.md (existente, sin auditar)
+- docs/kb/02-git-basico.md (existente, sin auditar)
 
 ## Problemas de hoja en blanco ya usados
 Ninguno.
 
 ## Temas [PROFUNDIZAR] añadidos a la KB
-Ninguno (los 5 de M00 están listados en el syllabus, aún [NO VERIFICADO]).
+Ninguno aprobado aún. Los 5 de M00 están listados en el syllabus; sus
+fuentes siguen [NO VERIFICADO] salvo que se indique lo contrario.
 
 ## [NO VERIFICADO] pendientes
-Todas las versiones y URLs del syllabus de M00; tendencias de mercado de la malla; renderizado de tildes (~~~) e impresión a PDF del KB.
+- Tendencias de mercado de la malla (sección 13).
+- Renderizado de tildes (~~~) en VS Code y flujo de impresión a PDF.
+- Fuentes [PROFUNDIZAR] del syllabus M00.
+- Las versiones de Ubuntu, uv y Git ya están verificadas por evidencia
+  del estudiante (2026-12-01).
 
 ## Próxima sesión
-M00.1 (Fase C): verificar versiones con búsqueda, abrir terminal WSL2, VS Code Remote-WSL, Git local, SSH, repo inicial.
+M00.2: ramas, merge, conflicto provocado, PR, Conventional Commits.
+Primera acción: diagnóstico breve de Git remoto y ramas.
