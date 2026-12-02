@@ -15,6 +15,9 @@ build/
 .ruff_cache/
 .mypy_cache/
 .ipynb_checkpoints/
+.coverage
+.coverage.*
+htmlcov/
 
 # Datos: todo ignorado EXCEPTO .gitkeep y metadatos versionables
 data/raw/*
@@ -37,6 +40,10 @@ data/interim/
 
 # Notebooks (jupytext genera .py; los .ipynb no se versionan)
 *.ipynb
+
+# Quarto
+docs/_site/
+.quarto/
 
 # OS y editores
 .DS_Store
