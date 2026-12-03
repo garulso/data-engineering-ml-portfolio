@@ -276,7 +276,8 @@ Reglas duras:
 | `modules/MNN_nombre/tests/` | Tests específicos del módulo. | Tests del paquete. |
 | `tests/` | Tests del paquete `src/` e integración. | Tests de módulos. |
 | `data/*` | Solo `.gitkeep` y metadata (`.json/.yaml/.yml/.md`) en `data/raw/`. | Datos reales (no se versionan). |
-| `docs/kb/` | KB en Markdown (cabecera + 8 secciones) y hojas resumen de módulo. | Borradores, diarios. |
+| `docs/kb/` | KB aprobada en Markdown (cabecera + 8 secciones) y hojas resumen de módulo. | Borradores, diarios, material de prácticas previas. |
+| `docs/kb/legacy/` | Material de prácticas previas a la malla M00-M12, conservado por historial. No cuenta como KB del plan ni se audita contra la plantilla de 8 secciones. | Entradas aprobadas del plan, borradores. |
 | `docs/guias/` | Syllabi, guías de instalación y uso. | Apuntes personales. |
 | `docs/tutor/` | PROMPT, CONTEXT.md y PROGRESS.md. | Contenido didáctico. |
 | `docs/didactica/` | Piezas en español (<=800 palabras). | Documentación técnica. |
