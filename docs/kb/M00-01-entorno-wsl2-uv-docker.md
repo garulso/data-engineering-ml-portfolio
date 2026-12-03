@@ -9,7 +9,7 @@
 - Python 3.13.18 (gestionado por `uv`)
 - Docker Engine 29.10.1
 - Docker Compose v5.8.1  
-**Estado:** APROBADA (pendiente autoevaluación del estudiante)
+**Estado:** APROBADA (2026-12-02, estudiante sacó 5/5 en autoevaluación)
 
 ---
 
